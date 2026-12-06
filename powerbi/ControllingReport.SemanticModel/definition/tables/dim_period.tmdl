@@ -1,0 +1,65 @@
+/// Calendar (months)
+table dim_period
+	lineageTag: 78f97de7-0de7-5fe4-9925-f44678afaaed
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: 9a257687-6c6f-5fec-8e74-6a380df54fbe
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column period
+		dataType: string
+		lineageTag: 6f1a2d3d-791d-53f6-823c-3ba8a17874d0
+		summarizeBy: none
+		sourceColumn: period
+
+	column year
+		dataType: int64
+		lineageTag: f8bc81a8-c5ef-5797-b2a5-3b45cd6e1076
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: 5fc1a4c8-05a3-5403-b32a-a58fb1648208
+		summarizeBy: none
+		sourceColumn: month
+
+	column quarter
+		dataType: int64
+		lineageTag: 66a3aeed-2d09-5139-816d-f4fb3449c2eb
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_name
+		dataType: string
+		sortByColumn: month
+		lineageTag: da7a779a-6294-58de-8dca-2171e85256f1
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column period_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4ae401ef-eef3-54e1-9f81-a1b79802d25c
+		summarizeBy: none
+		sourceColumn: period_start
+
+	column period_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: eb7a03c8-b687-50bf-ac86-11c18f98c7c8
+		summarizeBy: none
+		sourceColumn: period_end
+
+	partition dim_period = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_period.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period_key", Int64.Type}, {"period", type text}, {"year", Int64.Type}, {"month", Int64.Type}, {"quarter", Int64.Type}, {"month_name", type text}, {"period_start", type date}, {"period_end", type date}}, "en-US")
+				in
+				    Typed

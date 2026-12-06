@@ -1,0 +1,50 @@
+/// Chart of accounts with P&L line mapping
+table dim_account
+	lineageTag: 098bd56c-29e1-5778-a31f-d554cde8fb7b
+
+	column account
+		dataType: string
+		lineageTag: e782dfca-e4f4-5901-87e4-ac259c9ee556
+		summarizeBy: none
+		sourceColumn: account
+
+	column account_name
+		dataType: string
+		lineageTag: 0978c93c-203b-5a34-b607-e144cc04deb3
+		summarizeBy: none
+		sourceColumn: account_name
+
+	column account_type
+		dataType: string
+		lineageTag: c398cdb5-00b2-530c-bc86-6aff823166da
+		summarizeBy: none
+		sourceColumn: account_type
+
+	column pl_line
+		dataType: string
+		sortByColumn: pl_line_sort
+		lineageTag: eb1d62ca-bede-5fed-8605-05ae468cd7f9
+		summarizeBy: none
+		sourceColumn: pl_line
+
+	column pl_line_sort
+		dataType: double
+		lineageTag: bb3f6778-7044-5bef-8eb7-a849d3e84466
+		summarizeBy: sum
+		sourceColumn: pl_line_sort
+
+	column pl_section
+		dataType: string
+		lineageTag: b89d13c6-2801-5866-8f65-6ecbf0132ea4
+		summarizeBy: none
+		sourceColumn: pl_section
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_account.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"account", type text}, {"account_name", type text}, {"account_type", type text}, {"pl_line", type text}, {"pl_line_sort", type number}, {"pl_section", type text}}, "en-US")
+				in
+				    Typed

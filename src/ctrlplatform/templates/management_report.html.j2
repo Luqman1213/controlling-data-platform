@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Management Report {{ d.period }} – {{ group }}</title>
+<style>
+  :root { --ink:#191919; --ink2:#666; --line:#e6e6e6; --head:#1f3a5f; --fav:#1f6fc4; --unfav:#c4501a; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; background: var(--bg); }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 40px 60px; background: #fff; }
+  header { border-bottom: 3px solid var(--head); padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 24px; color: var(--head); }
+  .sub { color: var(--ink2); font-size: 13px; margin-top: 4px; }
+  h2 { font-size: 16px; color: var(--head); margin: 32px 0 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .tile .label { font-size: 12px; color: var(--ink2); }
+  .tile .value { font-size: 24px; font-weight: 600; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .tile .delta { font-size: 12px; color: var(--ink2); }
+  .fav { color: var(--fav); } .unfav { color: var(--unfav); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { background: var(--head); color: #fff; font-weight: 600; padding: 6px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  tr.subtotal td { font-weight: 600; background: #f3f5f8; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--ink); background: #eef2f7; }
+  .grp th { background: #3c5a80; font-size: 12px; text-align: center; }
+  img { width: 100%; margin: 6px 0 4px; }
+  ul.comments li { margin-bottom: 6px; line-height: 1.45; }
+  .note { font-size: 12px; color: var(--ink2); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .ok { background: #e3f4e8; color: #0b6b2a; } .warn { background: #fff3d6; color: #8a5a00; } .err { background: #fde2e1; color: #a1261f; } .info { background: #e8eef8; color: #1f3a5f; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  footer { margin-top: 40px; font-size: 11px; color: var(--ink2); border-top: 1px solid var(--line); padding-top: 10px; }
+</style>
+</head>
+<body><main>
+<header>
+  <h1>Management Report – {{ d.period }}</h1>
+  <div class="sub">{{ group }} · all figures in CHF, translated at monthly average rates (AuM at closing rates) · YTD = Jan–{{ d.period[5:] }} ({{ k.months }} months) · fictional data</div>
+</header>
+
+<h2>Key figures YTD</h2>
+<div class="tiles">
+  {% set rv = k.result_ytd - k.result_ytd_bud %}
+  <div class="tile"><div class="label">Operating result</div><div class="value">{{ k.result_ytd|m }}m</div>
+    <div class="delta">vs budget <span class="{{ 'fav' if rv >= 0 else 'unfav' }}">{{ rv|sm }}m</span></div></div>
+  <div class="tile"><div class="label">Operating income</div><div class="value">{{ k.income_ytd|m }}m</div>
+    <div class="delta">vs budget <span class="{{ 'fav' if k.income_ytd >= k.income_ytd_bud else 'unfav' }}">{{ (k.income_ytd - k.income_ytd_bud)|sm }}m</span></div></div>
+  <div class="tile"><div class="label">Operating expenses</div><div class="value">{{ k.opex_ytd|m }}m</div>
+    <div class="delta">vs budget <span class="{{ 'fav' if k.opex_ytd <= k.opex_ytd_bud else 'unfav' }}">{{ (k.opex_ytd - k.opex_ytd_bud)|sm }}m</span></div></div>
+  <div class="tile"><div class="label">Cost / income ratio</div><div class="value">{{ k.cir_ytd|pct }}</div>
+    <div class="delta">budget {{ k.cir_ytd_bud|pct }}</div></div>
+  <div class="tile"><div class="label">Assets under management</div><div class="value">{{ k.aum|bn }}bn</div>
+    <div class="delta">{{ k.aum_mom|spct }} vs prior month</div></div>
+  <div class="tile"><div class="label">Net new money YTD</div><div class="value">{{ k.nnm_ytd|bn }}bn</div>
+    <div class="delta">{{ k.nnm_growth_ann|pct }} annualised growth</div></div>
+  <div class="tile"><div class="label">Gross margin</div><div class="value">{{ '%.1f'|format(k.margin_bps) }} bps</div>
+    <div class="delta">operating income / avg AuM, annualised</div></div>
+  <div class="tile"><div class="label">Headcount (FTE)</div><div class="value">{{ '{:,.0f}'.format(k.fte) }}</div>
+    <div class="delta">personnel cost {{ '{:,.0f}'.format(k.cost_per_fte_k) }}k per FTE p.a.</div></div>
+</div>
+
+<h2>Commentary</h2>
+<ul class="comments">{% for c in comments %}<li>{{ c }}</li>{% endfor %}</ul>
+<div class="note">{{ commentary_source }}</div>
+
+<h2>Income statement (CHF m)</h2>
+<table>
+  <tr class="grp"><th></th><th colspan="4">Month {{ d.period }}</th><th colspan="4">Year to date</th></tr>
+  <tr><th>Line</th><th>Actual</th><th>Budget</th><th>Var</th><th>Var %</th><th>Actual</th><th>Budget</th><th>Var</th><th>Var %</th></tr>
+  {% for r in d.pl_table.to_dict('records') %}
+  <tr class="{{ r.kind }}"><td>{{ r.line }}</td>
+    <td>{{ r.m_act|m }}</td><td>{{ r.m_bud|m }}</td><td class="{{ 'fav' if r.m_var >= 0 else 'unfav' }}">{{ r.m_var|sm }}</td><td>{{ r.m_var_pct|spct }}</td>
+    <td>{{ r.y_act|m }}</td><td>{{ r.y_bud|m }}</td><td class="{{ 'fav' if r.y_var >= 0 else 'unfav' }}">{{ r.y_var|sm }}</td><td>{{ r.y_var_pct|spct }}</td></tr>
+  {% endfor %}
+</table>
+<div class="note">Expenses shown negative. Variance sign = effect on result (positive = favourable).</div>
+
+<img alt="YTD operating result bridge from budget to actual by P&L line" src="data:image/png;base64,{{ charts.bridge }}">
+<img alt="Monthly operating income and expenses, actual vs budget" src="data:image/png;base64,{{ charts.trend }}">
+
+<h2>Legal entities YTD (CHF m)</h2>
+<table>
+  <tr><th>Entity</th><th>Income</th><th>Expenses</th><th>Result</th><th>vs Budget</th><th>C/I</th><th>C/I Bud</th><th>AuM (bn)</th><th>NNM (bn)</th><th>Margin bps</th><th>FTE</th></tr>
+  {% for r in d.entity_table.to_dict('records') %}
+  <tr><td>{{ r.entity_code }} · {{ r.entity_name }}</td><td>{{ r.income|m }}</td><td>{{ r.opex|m }}</td><td>{{ r.result|m }}</td>
+    <td class="{{ 'fav' if r.result_var >= 0 else 'unfav' }}">{{ r.result_var|sm }}</td><td>{{ r.cir|pct }}</td><td>{{ r.cir_bud|pct }}</td>
+    <td>{{ r.aum|bn }}</td><td>{{ r.nnm|bn }}</td><td>{{ '%.1f'|format(r.margin_bps) }}</td><td>{{ '{:,.0f}'.format(r.fte) }}</td></tr>
+  {% endfor %}
+</table>
+<img alt="AuM by booking center, stacked by month" src="data:image/png;base64,{{ charts.aum }}">
+
+<h2>Business units YTD – result after IT allocation (CHF m)</h2>
+<table>
+  <tr><th>Entity</th><th style="text-align:left">Business unit</th><th>Result</th><th>Budget</th><th>Var</th></tr>
+  {% for r in d.bu_table.to_dict('records') %}
+  <tr><td>{{ r.entity_code }}</td><td style="text-align:left">{{ r.bu }}</td><td>{{ r.result|m }}</td><td>{{ r.result_bud|m }}</td>
+    <td class="{{ 'fav' if r.result_var >= 0 else 'unfav' }}">{{ r.result_var|sm }}</td></tr>
+  {% endfor %}
+</table>
+<div class="note">Front units carry 80% of their entity's IT cost via the CO allocation cycle (cost element 690100), in actuals and budget.</div>
+
+<div class="two">
+<div>
+<h2>Close status – FI/CO reconciliation</h2>
+{% if recon is not none %}
+<p><span class="badge {{ 'ok' if recon.is_clean else 'err' }}">{{ 'RECONCILED' if recon.is_clean else 'OPEN ITEMS' }}</span>
+  {{ (recon.totals.status == 'BREAK').sum() }} of {{ recon.totals|length }} entity × account combinations with differences;
+  {{ recon.breaks|length }} open line items.</p>
+<table><tr><th>Break type</th><th>Items</th><th>Abs. CHF</th></tr>
+{% for r in recon.summary.to_dict('records') %}<tr><td>{{ r.break_type }}</td><td>{{ r['items'] }}</td><td>{{ '{:,.0f}'.format(r.abs_difference_chf) }}</td></tr>{% endfor %}
+</table>
+<div class="note">Detail and actions in reconciliation_{{ d.period }}.xlsx</div>
+{% endif %}
+</div>
+<div>
+<h2>Data quality</h2>
+<table><tr><th>Check</th><th>Severity</th><th>Result</th></tr>
+{% for r in dq %}<tr><td>{{ r.check_id }} {{ r.description }}</td>
+<td><span class="badge {{ {'ERROR':'err','WARNING':'warn','INFO':'info'}[r.severity] }}">{{ r.severity }}</span></td>
+<td>{% if r.status == 'PASS' %}<span class="badge ok">PASS</span>{% else %}{{ r.failed_rows }} rows{% endif %}</td></tr>{% endfor %}
+</table>
+</div>
+</div>
+
+<footer>Generated by controlling-data-platform · source: SAP FI/CO, Avaloq AuM, HR extracts (synthetic) · data quality and reconciliation run before report generation.</footer>
+</main></body>
+</html>

@@ -1,0 +1,82 @@
+/// Assets under management and net new money
+table fact_aum
+	lineageTag: 83898ffd-2f08-543a-95f4-0d24fe4796d8
+
+	measure 'AuM EoP' = VAR _p = MAX ( fact_aum[period_key] ) RETURN CALCULATE ( SUM ( fact_aum[aum_eop_chf] ), fact_aum[period_key] = _p )
+		formatString: #,0
+		displayFolder: AuM
+		lineageTag: ea6026ac-aecb-5b1c-8e3f-0038e4939fa5
+
+	measure 'Avg AuM' = AVERAGEX ( VALUES ( fact_aum[period_key] ), CALCULATE ( SUM ( fact_aum[aum_eop_chf] ) ) )
+		formatString: #,0
+		displayFolder: AuM
+		lineageTag: c2462a64-3313-50b9-98a0-9df9e3a48193
+
+	measure 'Net New Money' = SUM ( fact_aum[nnm_chf] )
+		formatString: #,0
+		displayFolder: AuM
+		lineageTag: de5d929c-86d9-51f9-bc0c-255cf61c5c07
+
+	measure 'NNM Growth Annualised' = DIVIDE ( [Net New Money], [Avg AuM] ) * DIVIDE ( 12, DISTINCTCOUNT ( fact_aum[period_key] ) )
+		formatString: 0.0%
+		displayFolder: AuM
+		lineageTag: dd67b67e-75b1-56fd-96c7-e970d9857e63
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: 122cb383-86e8-52a5-997b-7f9013e8b2ab
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column entity_code
+		dataType: string
+		lineageTag: f9933717-e390-5d03-9f46-94ae22f718db
+		summarizeBy: none
+		sourceColumn: entity_code
+
+	column client_segment
+		dataType: string
+		lineageTag: ccb053a2-1d03-5f91-aad5-3a1a08765112
+		summarizeBy: none
+		sourceColumn: client_segment
+
+	column currency
+		dataType: string
+		lineageTag: 1058b4fc-52cb-5c51-be61-cc74d9d60fd1
+		summarizeBy: none
+		sourceColumn: currency
+
+	column aum_eop_lc
+		dataType: int64
+		lineageTag: c272f035-14b4-53ff-86d9-18927e2c5b31
+		summarizeBy: none
+		sourceColumn: aum_eop_lc
+
+	column nnm_lc
+		dataType: int64
+		lineageTag: ed9f6f68-3726-5b4f-9115-4047d971dc83
+		summarizeBy: none
+		sourceColumn: nnm_lc
+
+	column aum_eop_chf
+		dataType: double
+		lineageTag: d1f75110-3986-55db-a9e8-716452db2b64
+		summarizeBy: sum
+		sourceColumn: aum_eop_chf
+
+	column nnm_chf
+		dataType: double
+		lineageTag: 3534a2bd-f867-5267-b6ff-b055d92d7b89
+		summarizeBy: sum
+		sourceColumn: nnm_chf
+
+	partition fact_aum = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_aum.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period_key", Int64.Type}, {"entity_code", type text}, {"client_segment", type text}, {"currency", type text}, {"aum_eop_lc", Int64.Type}, {"nnm_lc", Int64.Type}, {"aum_eop_chf", type number}, {"nnm_chf", type number}}, "en-US")
+				in
+				    Typed

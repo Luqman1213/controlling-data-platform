@@ -1,0 +1,40 @@
+# Central configuration for the controlling data platform.
+# Paths are relative to the repository root.
+
+[paths]
+raw_dir = "data/raw"
+database = "data/warehouse.sqlite"
+reports_dir = "reports"
+powerbi_export_dir = "powerbi/data"
+
+[group]
+name = "Rheinfeld Private Bank Group"      # fictional
+reporting_currency = "CHF"
+fiscal_year = 2026
+
+[reconciliation]
+# Absolute tolerance per entity x account in local currency.
+tolerance_lc = 1.00
+# Postings on the last N calendar days of a period that are missing in CO
+# are classified as timing differences instead of interface failures.
+timing_window_days = 2
+suspense_cost_center = "CC9999"
+
+[data_quality]
+# Blocking checks stop the monthly close; warnings are reported only.
+max_unmapped_ratio = 0.0
+fx_rate_jump_warning = 0.05     # 5% month-over-month move triggers a warning
+
+[reporting]
+variance_threshold_pct = 0.08   # entity commentary on lines deviating > 8% from budget
+variance_threshold_chf = 500000 # ... and by more than CHF 0.5m
+top_n_comments = 5
+
+[ai]
+# Optional: LLM-drafted management commentary. Only aggregated figures
+# (no client or posting-level data) are ever sent. Falls back to the
+# deterministic rule-based commentary when no API key is set.
+enabled = false
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+api_key_env = "ANTHROPIC_API_KEY"

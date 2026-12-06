@@ -1,0 +1,155 @@
+/// Management P&L, actual and budget, CHF
+table fact_pl
+	lineageTag: 9889bfa6-8618-50c8-8192-eb07f48dcf56
+
+	measure 'Actual' = CALCULATE ( SUM ( fact_pl[pl_amount_chf] ), fact_pl[scenario] = "ACT" )
+		formatString: #,0
+		displayFolder: P&L
+		lineageTag: 2f6d2eff-9a71-5ad6-be1e-858cba337f2f
+
+	measure 'Budget' = CALCULATE ( SUM ( fact_pl[pl_amount_chf] ), fact_pl[scenario] = "BUD" )
+		formatString: #,0
+		displayFolder: P&L
+		lineageTag: 3a389df3-d16b-5f88-a4a9-ed9da7b3aa94
+
+	measure 'Variance' = [Actual] - [Budget]
+		formatString: +#,0;-#,0;0
+		displayFolder: P&L
+		lineageTag: a5527e7b-6b2e-5323-bde9-48f09d7cf83a
+
+	measure 'Variance %' = DIVIDE ( [Variance], ABS ( [Budget] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: P&L
+		lineageTag: 7451fa87-d73e-58c5-9e2e-2553aa10708e
+
+	measure 'Actual YTD' = CALCULATE ( [Actual], FILTER ( ALL ( dim_period ), dim_period[year] = MAX ( dim_period[year] ) && dim_period[period_key] <= MAX ( dim_period[period_key] ) ) )
+		formatString: #,0
+		displayFolder: P&L YTD
+		lineageTag: 73d98207-2be4-5e08-aff4-6285d44d1799
+
+	measure 'Budget YTD' = CALCULATE ( [Budget], FILTER ( ALL ( dim_period ), dim_period[year] = MAX ( dim_period[year] ) && dim_period[period_key] <= MAX ( dim_period[period_key] ) ) )
+		formatString: #,0
+		displayFolder: P&L YTD
+		lineageTag: de267ce3-da55-5d46-91a4-f99868afef40
+
+	measure 'Variance YTD' = [Actual YTD] - [Budget YTD]
+		formatString: +#,0;-#,0;0
+		displayFolder: P&L YTD
+		lineageTag: 70358229-bb96-56dc-9124-b471ba79d4a0
+
+	measure 'Variance YTD %' = DIVIDE ( [Variance YTD], ABS ( [Budget YTD] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: P&L YTD
+		lineageTag: d45b6719-177e-57d0-8cc5-73f863a5cd2a
+
+	measure 'Operating Income' = CALCULATE ( [Actual], dim_account[pl_section] = "Operating income" )
+		formatString: #,0
+		displayFolder: KPI
+		lineageTag: 2b1ee16e-2329-5ea6-9be1-513b8d21c2be
+
+	measure 'Operating Expenses' = - CALCULATE ( [Actual], dim_account[pl_section] = "Operating expenses" )
+		formatString: #,0
+		displayFolder: KPI
+		lineageTag: 6649818b-472c-5266-920a-0685b43a55d5
+
+	measure 'Operating Result' = [Operating Income] - [Operating Expenses]
+		formatString: #,0
+		displayFolder: KPI
+		lineageTag: 20906116-34a3-5081-8ace-2e51dabe627a
+
+	measure 'Operating Income Budget' = CALCULATE ( [Budget], dim_account[pl_section] = "Operating income" )
+		formatString: #,0
+		displayFolder: KPI
+		lineageTag: d0a20e50-6141-5907-bf13-38e79efd5933
+
+	measure 'Operating Expenses Budget' = - CALCULATE ( [Budget], dim_account[pl_section] = "Operating expenses" )
+		formatString: #,0
+		displayFolder: KPI
+		lineageTag: 927a756e-3da5-505c-8236-7fa610f7e665
+
+	measure 'Cost Income Ratio' = DIVIDE ( [Operating Expenses], [Operating Income] )
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 73e85936-e9b0-5a10-ac8a-e3fdbd41d2bf
+
+	measure 'Cost Income Ratio Budget' = DIVIDE ( [Operating Expenses Budget], [Operating Income Budget] )
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 679f6971-5618-5894-bb3c-4f1602f6c9f5
+
+	measure 'Months With Actuals' = CALCULATE ( DISTINCTCOUNT ( fact_pl[period_key] ), fact_pl[scenario] = "ACT" )
+		formatString: 0
+		displayFolder: KPI
+		lineageTag: 71395584-d902-595b-ad09-306a173bc42a
+
+	measure 'Gross Margin bps' = DIVIDE ( [Operating Income], [Avg AuM] ) * DIVIDE ( 12, [Months With Actuals] ) * 10000
+		formatString: 0.0
+		displayFolder: KPI
+		lineageTag: a07f1c70-5df2-561d-a0ef-a5541ee19065
+
+	column scenario
+		dataType: string
+		lineageTag: e13e0075-bc0e-558d-a9b7-85e4f4b8520c
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: f36ab438-da45-5eb6-9257-1b2f01f13fc1
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column entity_code
+		dataType: string
+		lineageTag: c5ee7be1-94e6-5337-b3c3-e56c96dbad49
+		summarizeBy: none
+		sourceColumn: entity_code
+
+	column cost_center_id
+		dataType: string
+		isHidden
+		lineageTag: c2030b2d-403a-5ded-b890-cfaedcb14f6d
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+	column cc_version_key
+		dataType: int64
+		isHidden
+		lineageTag: dff59b5e-957c-5f72-939d-a77522e3b505
+		summarizeBy: none
+		sourceColumn: cc_version_key
+
+	column account
+		dataType: string
+		lineageTag: fe09b7a8-9919-538e-9a0c-921f5b656b64
+		summarizeBy: none
+		sourceColumn: account
+
+	column amount_lc
+		dataType: double
+		lineageTag: debdfda5-8c8b-51f1-8f9f-f377b2c5500b
+		summarizeBy: none
+		sourceColumn: amount_lc
+
+	column amount_chf
+		dataType: double
+		lineageTag: 072037dc-c2a5-594d-9703-538360136eed
+		summarizeBy: sum
+		sourceColumn: amount_chf
+
+	column pl_amount_chf
+		dataType: double
+		lineageTag: b6bb7421-1294-52d9-a06b-edda7bb4eeee
+		summarizeBy: sum
+		sourceColumn: pl_amount_chf
+
+	partition fact_pl = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_pl.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"scenario", type text}, {"period_key", Int64.Type}, {"entity_code", type text}, {"cost_center_id", type text}, {"cc_version_key", Int64.Type}, {"account", type text}, {"amount_lc", type number}, {"amount_chf", type number}, {"pl_amount_chf", type number}}, "en-US")
+				in
+				    Typed

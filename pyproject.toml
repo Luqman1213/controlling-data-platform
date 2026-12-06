@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctrlplatform"
+version = "1.0.0"
+description = "Controlling data platform for a (fictional) private bank group: interfaces, SCD2 org structure, FI/CO reconciliation, Power BI star schema, management reporting"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.1", "numpy>=1.26", "matplotlib>=3.8", "jinja2>=3.1", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+ctrlplatform = "ctrlplatform.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ctrlplatform = ["sql/*.sql", "templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

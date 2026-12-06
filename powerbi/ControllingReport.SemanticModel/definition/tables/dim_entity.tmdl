@@ -1,0 +1,31 @@
+/// Legal entities
+table dim_entity
+	lineageTag: 223cd008-fc0c-5363-a712-0b7e544b3234
+
+	column entity_code
+		dataType: string
+		lineageTag: fdfad96b-24b8-5827-b9cd-a6875bc679f2
+		summarizeBy: none
+		sourceColumn: entity_code
+
+	column entity_name
+		dataType: string
+		lineageTag: a2113c7a-ca67-55dc-8224-9bcfa3b9de6a
+		summarizeBy: none
+		sourceColumn: entity_name
+
+	column currency
+		dataType: string
+		lineageTag: fe59a9a1-0400-5971-b22b-d4e0f2d5f211
+		summarizeBy: none
+		sourceColumn: currency
+
+	partition dim_entity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_entity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"entity_code", type text}, {"entity_name", type text}, {"currency", type text}}, "en-US")
+				in
+				    Typed

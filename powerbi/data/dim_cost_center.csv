@@ -1,0 +1,37 @@
+cc_version_key,cost_center_id,cost_center_name,business_unit_id,business_unit_name,entity_code,entity_name,currency,group_name,valid_from,valid_to,is_current
+1,CC1001,PB Switzerland,BU_CH01_PB,Private Banking CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+2,CC1002,PB Middle East,BU_CH01_PB,Private Banking CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+3,CC1003,PB Latin America,BU_CH01_PB,Private Banking CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+4,CC1004,PB Western Europe,BU_CH01_PB,Private Banking CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+5,CC1005,PB Central & Eastern Europe,BU_CH01_PB,Private Banking CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2026-04-01,9999-12-31,1
+6,CC1011,Equity Funds,BU_CH01_AM,Asset Management CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+7,CC1012,Fixed Income Mandates,BU_CH01_AM,Asset Management CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+8,CC1021,Treasury & ALM,BU_CH01_TRE,Treasury CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+9,CC1031,IT & Operations,BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+10,CC1032,Human Resources,BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+11,CC1033,Finance & Controlling,BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+12,CC1034,Risk & Compliance,BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,2026-09-30,0
+13,CC1034,"Risk, Legal & Compliance",BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2026-10-01,9999-12-31,1
+14,CC2001,PB Benelux,BU_LU01_PB,Private Banking LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+15,CC2011,Fund Management Company,BU_LU01_AM,Asset Management LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+16,CC2031,Operations Luxembourg,BU_LU01_CC,Corporate Center LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+17,CC2032,Wealth Planning,BU_LU01_CC,Corporate Center LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2020-01-01,2026-06-30,0
+18,CC2032,Wealth Planning,BU_LU01_PB,Private Banking LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2026-07-01,9999-12-31,1
+19,CC3001,PB Monaco Desk 1,BU_MC01_PB,Private Banking MC,MC01,Rheinfeld Private Bank (Monaco) SAM,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+20,CC3002,PB Monaco Desk 2,BU_MC01_PB,Private Banking MC,MC01,Rheinfeld Private Bank (Monaco) SAM,EUR,Rheinfeld Private Bank Group,2020-01-01,2026-09-30,0
+21,CC3031,Operations Monaco,BU_MC01_CC,Corporate Center MC,MC01,Rheinfeld Private Bank (Monaco) SAM,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+22,CC4001,PB UK Domestic,BU_GB01_PB,Private Banking GB,GB01,Rheinfeld Wealth Management (UK) Ltd,GBP,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+23,CC4002,Family Office Desk,BU_GB01_PB,Private Banking GB,GB01,Rheinfeld Wealth Management (UK) Ltd,GBP,Rheinfeld Private Bank Group,2026-11-01,9999-12-31,1
+24,CC4031,Operations London,BU_GB01_CC,Corporate Center GB,GB01,Rheinfeld Wealth Management (UK) Ltd,GBP,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+25,CC5001,PB South-East Asia,BU_SG01_PB,Private Banking SG,SG01,Rheinfeld Private Bank (Singapore) Ltd,SGD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+26,CC5002,PB Greater India,BU_SG01_PB,Private Banking SG,SG01,Rheinfeld Private Bank (Singapore) Ltd,SGD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+27,CC5031,Operations Singapore,BU_SG01_CC,Corporate Center SG,SG01,Rheinfeld Private Bank (Singapore) Ltd,SGD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+28,CC5032,IT Hub Singapore,BU_SG01_CC,Corporate Center SG,SG01,Rheinfeld Private Bank (Singapore) Ltd,SGD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+29,CC6001,PB Greater China,BU_HK01_PB,Private Banking HK,HK01,Rheinfeld Private Bank (Hong Kong) Ltd,HKD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+30,CC6031,Operations Hong Kong,BU_HK01_CC,Corporate Center HK,HK01,Rheinfeld Private Bank (Hong Kong) Ltd,HKD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+31,CC9901,CO Suspense CH01,BU_CH01_CC,Corporate Center CH,CH01,Rheinfeld Private Bank AG,CHF,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+32,CC9902,CO Suspense LU01,BU_LU01_CC,Corporate Center LU,LU01,Rheinfeld Private Bank (Luxembourg) SA,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+33,CC9903,CO Suspense MC01,BU_MC01_CC,Corporate Center MC,MC01,Rheinfeld Private Bank (Monaco) SAM,EUR,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+34,CC9904,CO Suspense GB01,BU_GB01_CC,Corporate Center GB,GB01,Rheinfeld Wealth Management (UK) Ltd,GBP,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+35,CC9905,CO Suspense SG01,BU_SG01_CC,Corporate Center SG,SG01,Rheinfeld Private Bank (Singapore) Ltd,SGD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1
+36,CC9906,CO Suspense HK01,BU_HK01_CC,Corporate Center HK,HK01,Rheinfeld Private Bank (Hong Kong) Ltd,HKD,Rheinfeld Private Bank Group,2020-01-01,9999-12-31,1

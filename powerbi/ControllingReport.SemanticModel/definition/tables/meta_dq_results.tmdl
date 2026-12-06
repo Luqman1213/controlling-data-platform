@@ -1,0 +1,72 @@
+/// Data-quality check results
+table meta_dq_results
+	lineageTag: a2d5d5c1-84da-5e16-822f-875e4f4bc2ab
+
+	measure 'DQ Checks Failed' = CALCULATE ( COUNTROWS ( meta_dq_results ), meta_dq_results[status] = "FAIL" )
+		formatString: #,0
+		displayFolder: Close
+		lineageTag: 670c7984-ca21-56d3-bca4-6997d8b5d99c
+
+	measure 'DQ Blocking Failures' = CALCULATE ( COUNTROWS ( meta_dq_results ), meta_dq_results[status] = "FAIL", meta_dq_results[severity] = "ERROR" )
+		formatString: #,0
+		displayFolder: Close
+		lineageTag: 7bb4e23a-50bd-5c08-af54-4b0ae9fb578e
+
+	column run_at
+		dataType: string
+		lineageTag: 73c877f0-8685-5a91-bc64-5f4c6c948720
+		summarizeBy: none
+		sourceColumn: run_at
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: 5f048a47-60c2-52b8-90e8-3ead3de06f4a
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column check_id
+		dataType: string
+		lineageTag: fa60e7d6-1ece-53a8-9576-9b163ed09f50
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column severity
+		dataType: string
+		lineageTag: 2accf0a0-7750-5c68-b34d-9627481932f4
+		summarizeBy: none
+		sourceColumn: severity
+
+	column description
+		dataType: string
+		lineageTag: f89a0dc0-9717-5150-bfc6-89eea4deb12a
+		summarizeBy: none
+		sourceColumn: description
+
+	column failed_rows
+		dataType: int64
+		lineageTag: 8549e4ee-be81-55b6-a277-c4675621db4f
+		summarizeBy: none
+		sourceColumn: failed_rows
+
+	column status
+		dataType: string
+		lineageTag: d9542108-6074-5ca8-892f-c1dc01026493
+		summarizeBy: none
+		sourceColumn: status
+
+	column sample
+		dataType: string
+		lineageTag: 13274d78-394b-52c4-a7d8-eab4fcc5cf54
+		summarizeBy: none
+		sourceColumn: sample
+
+	partition meta_dq_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "meta_dq_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"run_at", type text}, {"period_key", Int64.Type}, {"check_id", type text}, {"severity", type text}, {"description", type text}, {"failed_rows", Int64.Type}, {"status", type text}, {"sample", type text}}, "en-US")
+				in
+				    Typed

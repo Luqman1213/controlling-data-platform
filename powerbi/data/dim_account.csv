@@ -1,0 +1,16 @@
+account,account_name,account_type,pl_line,pl_line_sort,pl_section
+400100,Net interest income,INCOME,Net interest income,1.0,Operating income
+410100,Custody fees,INCOME,Commission & fee income,2.0,Operating income
+410200,Asset management fees,INCOME,Commission & fee income,2.0,Operating income
+410300,Brokerage commissions,INCOME,Commission & fee income,2.0,Operating income
+420100,FX & trading result,INCOME,Trading income,3.0,Operating income
+600100,Salaries,EXPENSE,Personnel expenses,4.0,Operating expenses
+600200,Bonus accruals,EXPENSE,Personnel expenses,4.0,Operating expenses
+600300,Social security & pensions,EXPENSE,Personnel expenses,4.0,Operating expenses
+610100,IT & software,EXPENSE,General & administrative expenses,5.0,Operating expenses
+610200,Premises,EXPENSE,General & administrative expenses,5.0,Operating expenses
+610300,Professional fees,EXPENSE,General & administrative expenses,5.0,Operating expenses
+610400,Travel & marketing,EXPENSE,General & administrative expenses,5.0,Operating expenses
+620100,Depreciation,EXPENSE,Depreciation,6.0,Operating expenses
+690100,IT cost allocation (secondary),SECONDARY,General & administrative expenses,5.0,Operating expenses
+100000,Nostro clearing,BALANCE_SHEET,,,

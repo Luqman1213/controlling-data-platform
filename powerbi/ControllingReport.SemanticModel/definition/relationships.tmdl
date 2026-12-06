@@ -1,0 +1,43 @@
+relationship d5de4bab-1e26-5051-a5c8-47273f8887db
+	fromColumn: fact_pl.period_key
+	toColumn: dim_period.period_key
+
+relationship 26c51b51-a953-52ef-aa3d-8cf215032702
+	fromColumn: fact_pl.entity_code
+	toColumn: dim_entity.entity_code
+
+relationship d8ccf97b-fea3-515a-8d44-ba1f11e0138d
+	fromColumn: fact_pl.account
+	toColumn: dim_account.account
+
+relationship 729c6be3-b84c-53ad-8e7e-b7733dc4a09d
+	fromColumn: fact_pl.cc_version_key
+	toColumn: dim_cost_center.cc_version_key
+
+relationship 20285a66-0619-5aeb-8c35-037d9dceec19
+	fromColumn: fact_aum.period_key
+	toColumn: dim_period.period_key
+
+relationship 0e44acf5-1ca8-581a-97c3-0708f1b0e57a
+	fromColumn: fact_aum.entity_code
+	toColumn: dim_entity.entity_code
+
+relationship dfb0b047-7f09-50dd-afb2-61998a755b1a
+	fromColumn: fact_fte.period_key
+	toColumn: dim_period.period_key
+
+relationship 7498d9f0-957b-5458-80bb-a038552a22b2
+	fromColumn: fact_fte.cc_version_key
+	toColumn: dim_cost_center.cc_version_key
+
+relationship c6d50f23-f814-57a1-bab6-a7deb57cf2b2
+	fromColumn: recon_breaks.period_key
+	toColumn: dim_period.period_key
+
+relationship 3f095a48-ab71-5f2f-b4cb-e8c4e8eae871
+	fromColumn: recon_breaks.entity_code
+	toColumn: dim_entity.entity_code
+
+relationship b4ea6fb0-1bac-5c94-86ae-11acc8c7c46c
+	fromColumn: meta_dq_results.period_key
+	toColumn: dim_period.period_key

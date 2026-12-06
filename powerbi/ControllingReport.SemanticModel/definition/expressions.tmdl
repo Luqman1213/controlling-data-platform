@@ -1,0 +1,3 @@
+/// Folder containing the CSV exports (powerbi/data). Change to your local clone path.
+expression DataFolder = "C:\controlling-data-platform\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 97141306-df3b-5b34-8cfb-ea832da0cd19

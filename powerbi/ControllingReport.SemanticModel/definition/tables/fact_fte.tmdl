@@ -1,0 +1,50 @@
+/// Headcount per cost center
+table fact_fte
+	lineageTag: c59e048a-bf47-5a79-a150-3ec658135b28
+
+	measure 'FTE EoP' = VAR _p = MAX ( fact_fte[period_key] ) RETURN CALCULATE ( SUM ( fact_fte[fte] ), fact_fte[period_key] = _p )
+		formatString: #,0
+		displayFolder: Headcount
+		lineageTag: 88d614fd-8eaa-5038-9b84-39eabbfcf961
+
+	measure 'Personnel Cost per FTE' = DIVIDE ( - CALCULATE ( [Actual], dim_account[pl_line] = "Personnel expenses" ), AVERAGEX ( VALUES ( fact_fte[period_key] ), CALCULATE ( SUM ( fact_fte[fte] ) ) ) ) * DIVIDE ( 12, DISTINCTCOUNT ( fact_fte[period_key] ) )
+		formatString: #,0
+		displayFolder: Headcount
+		lineageTag: b681e685-23cd-5096-bd21-087718652520
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: 6d2a7a98-3b08-5d9e-bf33-4d1ff5fcc539
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column cost_center_id
+		dataType: string
+		isHidden
+		lineageTag: 222fdcfa-3617-5f21-b664-3b3302d53a9a
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+	column cc_version_key
+		dataType: int64
+		isHidden
+		lineageTag: 3fcf1187-6df2-5b97-ba7c-5f8e1dd19ef1
+		summarizeBy: none
+		sourceColumn: cc_version_key
+
+	column fte
+		dataType: double
+		lineageTag: 1f3c7afd-b2d0-5402-8721-a4c79d3547a2
+		summarizeBy: sum
+		sourceColumn: fte
+
+	partition fact_fte = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_fte.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period_key", Int64.Type}, {"cost_center_id", type text}, {"cc_version_key", Int64.Type}, {"fte", type number}}, "en-US")
+				in
+				    Typed

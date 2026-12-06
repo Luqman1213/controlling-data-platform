@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+ref table dim_period
+ref table dim_entity
+ref table dim_account
+ref table dim_cost_center
+ref table fact_pl
+ref table fact_aum
+ref table fact_fte
+ref table recon_breaks
+ref table meta_dq_results

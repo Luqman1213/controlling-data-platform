@@ -1,0 +1,88 @@
+/// Cost centers, SCD2 (one row per org version)
+table dim_cost_center
+	lineageTag: 66f2ffec-8fef-5e54-ac04-b670b762753e
+
+	column cc_version_key
+		dataType: int64
+		isHidden
+		lineageTag: 4032a336-0f67-507e-a428-8f201b32311b
+		summarizeBy: none
+		sourceColumn: cc_version_key
+
+	column cost_center_id
+		dataType: string
+		lineageTag: 1d784e1a-dcc6-5bf2-bcd7-08288db209ef
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+	column cost_center_name
+		dataType: string
+		lineageTag: 415dcdfa-2677-5ceb-a9e2-862a7bfb7951
+		summarizeBy: none
+		sourceColumn: cost_center_name
+
+	column business_unit_id
+		dataType: string
+		lineageTag: d70b8b2a-eadd-5175-8501-ec88532c823a
+		summarizeBy: none
+		sourceColumn: business_unit_id
+
+	column business_unit_name
+		dataType: string
+		lineageTag: 84b29c34-f1d2-5141-a85c-9bebaf5a1e48
+		summarizeBy: none
+		sourceColumn: business_unit_name
+
+	column entity_code
+		dataType: string
+		lineageTag: a07f3bd5-f6c2-5b86-acd8-13ad2e7c3d7a
+		summarizeBy: none
+		sourceColumn: entity_code
+
+	column entity_name
+		dataType: string
+		lineageTag: 77111d69-d9bd-5e9a-8b8f-13e6322a9b41
+		summarizeBy: none
+		sourceColumn: entity_name
+
+	column currency
+		dataType: string
+		lineageTag: a42d7a1c-efd3-59e8-a42d-ea04547417c2
+		summarizeBy: none
+		sourceColumn: currency
+
+	column group_name
+		dataType: string
+		lineageTag: 8fa5293c-260a-56bf-9fa4-87a21c483d92
+		summarizeBy: none
+		sourceColumn: group_name
+
+	column valid_from
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ebf7afeb-7519-5d45-bd5f-1b53cb570da1
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9cea9994-68e0-5a56-9280-9ab338d00741
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column is_current
+		dataType: int64
+		lineageTag: 56398e29-9581-5b2b-a562-c6b5cd6a393c
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_cost_center = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_cost_center.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cc_version_key", Int64.Type}, {"cost_center_id", type text}, {"cost_center_name", type text}, {"business_unit_id", type text}, {"business_unit_name", type text}, {"entity_code", type text}, {"entity_name", type text}, {"currency", type text}, {"group_name", type text}, {"valid_from", type date}, {"valid_to", type date}, {"is_current", Int64.Type}}, "en-US")
+				in
+				    Typed

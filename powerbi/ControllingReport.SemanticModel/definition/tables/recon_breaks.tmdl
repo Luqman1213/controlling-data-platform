@@ -1,0 +1,109 @@
+/// Open FI/CO reconciliation items
+table recon_breaks
+	lineageTag: f6d6ecfe-8bad-5e11-9c6b-0aaaba232d02
+
+	measure 'Open Recon Items' = COUNTROWS ( recon_breaks )
+		formatString: #,0
+		displayFolder: Close
+		lineageTag: 00c7ba97-91d5-5ae5-9aef-8e13f8bc76e9
+
+	measure 'Open Recon Amount LC' = SUMX ( recon_breaks, ABS ( recon_breaks[difference_lc] ) )
+		formatString: #,0
+		displayFolder: Close
+		lineageTag: 6efeef28-9278-5ef0-985d-1b2f575ee1ac
+
+	column period_key
+		dataType: int64
+		isHidden
+		lineageTag: 811e986f-87fc-5ae1-a1a5-8e069784ee40
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column entity_code
+		dataType: string
+		lineageTag: b7b078ef-6064-590d-8627-8d2bebc337fb
+		summarizeBy: none
+		sourceColumn: entity_code
+
+	column doc_no
+		dataType: string
+		lineageTag: 6686014a-f074-58b1-b56a-f8b27abc9ba4
+		summarizeBy: none
+		sourceColumn: doc_no
+
+	column line_no
+		dataType: double
+		lineageTag: c849ff80-0210-5842-a6e9-8a5ad0365f6b
+		summarizeBy: sum
+		sourceColumn: line_no
+
+	column posting_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aae7553a-9166-56d1-b833-3274beb8429d
+		summarizeBy: none
+		sourceColumn: posting_date
+
+	column account
+		dataType: string
+		lineageTag: 856e30a5-ae75-50df-9ee4-12bf1228b7aa
+		summarizeBy: none
+		sourceColumn: account
+
+	column fi_cost_center
+		dataType: string
+		lineageTag: 1b534cf1-e5f9-56da-92eb-8cf43697d86d
+		summarizeBy: none
+		sourceColumn: fi_cost_center
+
+	column co_cost_center
+		dataType: string
+		lineageTag: 7dcaf6f4-6659-50ee-b3d9-50c434820e33
+		summarizeBy: none
+		sourceColumn: co_cost_center
+
+	column currency
+		dataType: string
+		lineageTag: 2098a5d3-4bc3-50b9-b96b-95f53ae82ae6
+		summarizeBy: none
+		sourceColumn: currency
+
+	column fi_amount_lc
+		dataType: double
+		lineageTag: d85b26b5-310e-50e1-9558-6b8c8c637d8d
+		summarizeBy: none
+		sourceColumn: fi_amount_lc
+
+	column co_amount_lc
+		dataType: double
+		lineageTag: 8574233a-48ad-5be0-8171-9a0d12a6c6f2
+		summarizeBy: none
+		sourceColumn: co_amount_lc
+
+	column difference_lc
+		dataType: double
+		lineageTag: b47a3ca9-e26c-5cb8-8b71-4d8e72c3a13c
+		summarizeBy: none
+		sourceColumn: difference_lc
+
+	column break_type
+		dataType: string
+		lineageTag: 0d9bed62-09a8-590f-bed9-01b315009854
+		summarizeBy: none
+		sourceColumn: break_type
+
+	column co_docs
+		dataType: string
+		lineageTag: 24c8ece5-be40-5a4f-b2d3-d6e6e578a7b9
+		summarizeBy: none
+		sourceColumn: co_docs
+
+	partition recon_breaks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "recon_breaks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period_key", Int64.Type}, {"entity_code", type text}, {"doc_no", type text}, {"line_no", type number}, {"posting_date", type date}, {"account", type text}, {"fi_cost_center", type text}, {"co_cost_center", type text}, {"currency", type text}, {"fi_amount_lc", type number}, {"co_amount_lc", type number}, {"difference_lc", type number}, {"break_type", type text}, {"co_docs", type text}}, "en-US")
+				in
+				    Typed
