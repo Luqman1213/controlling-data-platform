@@ -1,0 +1,8 @@
+request_id,effective_date,action,node_id,parent_id,node_type,name,entity_code,requested_by
+OCR-2026-001,2026-04-01,CREATE,CC1005,BU_CH01_PB,COST_CENTER,PB Central & Eastern Europe,CH01,controlling.ch
+OCR-2026-002,2026-07-01,MOVE,CC2032,BU_LU01_PB,,,,controlling.lu
+OCR-2026-003,2026-08-01,CLOSE,BU_HK01_CC,,,,,controlling.hk
+OCR-2026-004,2026-10-01,CLOSE,CC3002,,,,,controlling.mc
+OCR-2026-005,2026-10-01,RENAME,CC1034,,,"Risk, Legal & Compliance",,controlling.ch
+OCR-2026-006,2026-11-01,CREATE,CC4002,BU_GB01_PB,COST_CENTER,Family Office Desk,GB01,controlling.uk
+OCR-2026-007,2026-11-15,MOVE,CC4002,BU_SG01_PB,,,,controlling.uk
